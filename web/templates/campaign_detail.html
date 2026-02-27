@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ campaign.name }} — Meta Ads Connector{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <a href="/" style="color:#666; font-size:13px;">← Dashboard</a>
+        <h1 style="margin-top:8px;">{{ campaign.name }}</h1>
+    </div>
+    <div class="actions">
+        {% if campaign.status == "ACTIVE" %}
+        <button class="btn btn-yellow"
+                hx-post="/campaigns/{{ campaign.id }}/pause"
+                hx-target="#campaign-status"
+                hx-swap="innerHTML">
+            Pausieren
+        </button>
+        {% else %}
+        <button class="btn btn-green"
+                hx-post="/campaigns/{{ campaign.id }}/activate"
+                hx-target="#campaign-status"
+                hx-swap="innerHTML">
+            Aktivieren
+        </button>
+        {% endif %}
+        <a href="/campaigns/{{ campaign.id }}/duplicate" class="btn btn-gray">Duplizieren</a>
+    </div>
+</div>
+
+<div class="card">
+    <table>
+        <tr>
+            <th>Kampagnen-ID</th>
+            <td style="font-family:monospace">{{ campaign.id }}</td>
+            <th>Status</th>
+            <td id="campaign-status">
+                {% if campaign.status == "ACTIVE" %}
+                    <span class="badge badge-green">ACTIVE</span>
+                {% elif campaign.status == "PAUSED" %}
+                    <span class="badge badge-yellow">PAUSED</span>
+                {% else %}
+                    <span class="badge badge-gray">{{ campaign.status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <th>Objective</th>
+            <td>{{ campaign.objective }}</td>
+            <th>Budget/Tag</th>
+            <td>{{ campaign.daily_budget }}</td>
+        </tr>
+    </table>
+</div>
+
+<h2>Ad Sets ({{ adsets|length }})</h2>
+
+{% for adset in adsets %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+        <div>
+            <strong>{{ adset.name }}</strong>
+            <span style="margin-left:8px;">
+                {% if adset.status == "ACTIVE" %}
+                    <span class="badge badge-green">ACTIVE</span>
+                {% elif adset.status == "PAUSED" %}
+                    <span class="badge badge-yellow">PAUSED</span>
+                {% else %}
+                    <span class="badge badge-gray">{{ adset.status }}</span>
+                {% endif %}
+            </span>
+        </div>
+        <div style="font-size:13px; color:#666;">
+            Budget: {{ adset.daily_budget }} &nbsp;|&nbsp;
+            Goal: {{ adset.optimization_goal }}
+        </div>
+    </div>
+    <div style="font-size:12px; color:#999; font-family:monospace;">ID: {{ adset.id }}</div>
+</div>
+{% endfor %}
+
+{% if not adsets %}
+<div class="card" style="color:#666; text-align:center; padding:30px;">
+    Keine Ad Sets gefunden oder API nicht verbunden.
+</div>
+{% endif %}
+{% endblock %}

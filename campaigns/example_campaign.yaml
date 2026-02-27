@@ -1,0 +1,162 @@
+# ──────────────────────────────────────────────────────────────
+# Meta Ads Connector — Beispiel-Kampagnendefinition
+# Kopiere diese Datei und passe sie für deine Kampagne an.
+# ──────────────────────────────────────────────────────────────
+
+meta:
+  schema_version: "1.0"
+  description: "Summer Sale 2026 — Traffic-Kampagne mit A/B Creatives"
+
+campaign:
+  name: "Summer Sale 2026 - Traffic DE/AT"
+
+  # Verfügbare Objectives:
+  # OUTCOME_SALES | OUTCOME_LEADS | OUTCOME_TRAFFIC |
+  # OUTCOME_AWARENESS | OUTCOME_ENGAGEMENT | OUTCOME_APP_PROMOTION
+  objective: "OUTCOME_TRAFFIC"
+
+  # IMMER mit PAUSED starten! Manuell im Dashboard oder via CLI aktivieren.
+  status: "PAUSED"
+
+  # Besondere Anzeigenkategorien (leer für normale Kampagnen):
+  # ["HOUSING"] für Immobilienanzeigen
+  # ["EMPLOYMENT"] für Stellenanzeigen
+  # ["CREDIT"] für Kreditanzeigen
+  special_ad_categories: []
+
+  # CAMPAIGN = Campaign Budget Optimization (CBO) — Meta verteilt Budget optimal
+  # ADSET    = Jedes Ad Set bekommt sein eigenes Budget
+  budget_optimization: "CAMPAIGN"
+
+  # Tagesbudget in Cent (5000 = 50,00 €)
+  # Alternativ: lifetime_budget für ein Gesamtbudget
+  daily_budget: 5000
+
+ad_sets:
+
+  # ── Ad Set 1: Interessens-Targeting DE + AT ──────────────────
+  - name: "DE+AT — 25-45 — Online Shopping"
+    status: "PAUSED"
+
+    # Verfügbare Optimization Goals:
+    # LINK_CLICKS | LANDING_PAGE_VIEWS | IMPRESSIONS | REACH |
+    # OFFSITE_CONVERSIONS | LEAD_GENERATION | QUALITY_LEAD | THRUPLAY | VALUE
+    optimization_goal: "OFFSITE_CONVERSIONS"
+
+    # IMPRESSIONS (empfohlen) oder LINK_CLICKS
+    billing_event: "IMPRESSIONS"
+
+    # Nur bei budget_optimization: ADSET nötig (in Cent):
+    # daily_budget: 2000
+
+    # Startzeit (optional, ISO-8601)
+    # start_time: "2026-03-01T00:00:00"
+    # end_time: "2026-03-31T23:59:59"
+
+    targeting:
+      advantage_plus: true
+      geo_locations:
+        countries: ["DE"]
+        # Alternativ nach Städten targeting:
+        # cities:
+        #   - key: "2867714"   # München (Meta City Key)
+        #     radius: 25
+        #     distance_unit: "kilometer"
+
+      age_min: 18
+
+      # 1 = männlich, 2 = weiblich; [1, 2] = alle
+      genders: [1, 2]
+
+      # Meta Interest IDs — im Meta Business Manager oder
+      # via API /search?type=adinterest&q=Begriff finden
+      interests:
+        - id: "6003107902433"
+          name: "Online Shopping"    # Nur zur Dokumentation
+        - id: "6004854404172"
+          name: "Mode und Bekleidung"
+
+      placements:
+        publisher_platforms: ["facebook", "instagram"]
+        facebook_positions: ["feed", "right_hand_column"]
+        instagram_positions: ["stream", "reels", "story"]
+        # audience_network_positions: ["classic"]
+
+    ads:
+
+      # ── Ad A: Bild-Creative ────────────────────────────────
+      - name: "Ad A — Produktbild Hero"
+        status: "PAUSED"
+        creative:
+          type: "image"
+          # Pfad relativ zum Projekt-Root:
+          image_path: "assets/hero_produkt.jpg"
+
+          # Facebook Page ID (Pflicht!)
+          page_id: "123456789012345"
+
+          # Primärer Text (erscheint über dem Bild, max. 2000 Zeichen)
+          primary_text: "Unser Summer Sale hat begonnen — jetzt bis zu 50% auf ausgewählte Artikel sparen! 🌞"
+
+          # Überschrift (erscheint unter dem Bild, max. 255 Zeichen)
+          headline: "Summer Sale 2026 — Jetzt sparen"
+
+          # Beschreibung (optional, erscheint unter Überschrift)
+          description: "Limitiertes Angebot. Solange der Vorrat reicht."
+
+          # Call-to-Action Typen:
+          # SHOP_NOW | LEARN_MORE | SIGN_UP | DOWNLOAD |
+          # CONTACT_US | BOOK_TRAVEL | APPLY_NOW | GET_QUOTE |
+          # SUBSCRIBE | WATCH_MORE | CALL_NOW
+          call_to_action: "SHOP_NOW"
+
+          link_url: "https://beispiel-shop.de/summer-sale?utm_source=meta&utm_medium=paid&utm_campaign=summer-sale-2026"
+
+      # ── Ad B: Video-Creative ───────────────────────────────
+      - name: "Ad B — Lifestyle Video 30s"
+        status: "PAUSED"
+        creative:
+          type: "video"
+          video_path: "assets/lifestyle_video_30sec.mp4"
+          # Vorschaubild (optional — Meta generiert automatisch eins)
+          thumbnail_path: "assets/lifestyle_thumbnail.jpg"
+
+          page_id: "123456789012345"
+
+          primary_text: "Entdecke was diesen Sommer angesagt ist. Neue Kollektion jetzt im Sale! ✨"
+
+          headline: "Neue Kollektion — bis zu 50% reduziert"
+
+          call_to_action: "SHOP_NOW"
+
+          link_url: "https://beispiel-shop.de/summer-sale?utm_source=meta&utm_medium=paid&utm_campaign=summer-sale-2026"
+
+  # ── Ad Set 2: Breites Targeting, jüngere Zielgruppe ─────────
+  - name: "DE — 18-24 — Breit (Reels)"
+    status: "PAUSED"
+    optimization_goal: "LINK_CLICKS"
+    billing_event: "IMPRESSIONS"
+
+    targeting:
+      geo_locations:
+        countries: ["DE"]
+      age_min: 18
+      age_max: 24
+      genders: [1, 2]
+      interests: []  # Leer = breites Targeting ohne Interessen-Filter
+      placements:
+        publisher_platforms: ["instagram"]
+        instagram_positions: ["reels", "story", "stream"]
+
+    ads:
+
+      - name: "Ad A — Reels Video"
+        status: "PAUSED"
+        creative:
+          type: "video"
+          video_path: "assets/reels_video_15sec.mp4"
+          page_id: "123456789012345"
+          primary_text: "Summer Sale ist live! Schau rein 👀"
+          headline: "Sale bis zu 50%"
+          call_to_action: "SHOP_NOW"
+          link_url: "https://beispiel-shop.de/summer-sale?utm_source=meta&utm_medium=paid"

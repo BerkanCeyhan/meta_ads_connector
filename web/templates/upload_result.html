@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Upload-Ergebnis — Meta Ads Connector{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Upload-Ergebnis</h1>
+</div>
+
+{% if dry_run %}
+<div class="alert alert-warning">Dry-run Modus — kein Upload durchgeführt.</div>
+{% endif %}
+
+{% if result.valid %}
+<div class="alert alert-success">✓ Validierung erfolgreich</div>
+{% else %}
+<div class="alert alert-error">✗ Validierung fehlgeschlagen</div>
+{% endif %}
+
+{% if result.summary %}
+<div class="card" style="max-width:500px;">
+    <h2>Kampagnen-Zusammenfassung</h2>
+    <table>
+        <tr><td style="color:#666;">Name</td><td>{{ result.summary.campaign_name }}</td></tr>
+        <tr><td style="color:#666;">Objective</td><td>{{ result.summary.objective }}</td></tr>
+        <tr><td style="color:#666;">Status</td><td>{{ result.summary.status }}</td></tr>
+        <tr><td style="color:#666;">Budget</td><td>{{ result.summary.budget.type }} — {{ result.summary.budget.amount }} €</td></tr>
+        <tr><td style="color:#666;">Ad Sets</td><td>{{ result.summary.ad_sets }}</td></tr>
+        <tr><td style="color:#666;">Ads gesamt</td><td>{{ result.summary.total_ads }}</td></tr>
+    </table>
+</div>
+{% endif %}
+
+{% if result.errors %}
+<div class="card" style="max-width:600px;">
+    <h2 style="color:#dc2626;">Fehler</h2>
+    {% for err in result.errors %}
+    <div class="alert alert-error" style="margin-bottom:8px;">{{ err }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if result.warnings %}
+<div class="card" style="max-width:600px;">
+    <h2 style="color:#a16207;">Warnungen</h2>
+    {% for warn in result.warnings %}
+    <div class="alert alert-warning" style="margin-bottom:8px;">{{ warn }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if campaign_id %}
+<div class="alert alert-success">
+    ✓ Kampagne erfolgreich erstellt!
+    <br>ID: <strong>{{ campaign_id }}</strong>
+    <br><a href="/campaigns/{{ campaign_id }}">Kampagne ansehen →</a>
+</div>
+{% endif %}
+
+<div style="margin-top:20px;">
+    <a href="/upload" class="btn btn-primary">Weitere Kampagne hochladen</a>
+    <a href="/" class="btn btn-gray" style="margin-left:8px;">Zum Dashboard</a>
+</div>
+{% endblock %}

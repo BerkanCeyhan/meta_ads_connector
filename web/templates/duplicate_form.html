@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Kampagne duplizieren — Meta Ads Connector{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Kampagne duplizieren</h1>
+</div>
+
+<div class="card" style="max-width:500px;">
+    <p style="color:#666; margin-bottom:20px;">
+        Quell-Kampagne: <code>{{ campaign_id }}</code>
+    </p>
+
+    <form method="post" action="/campaigns/{{ campaign_id }}/duplicate">
+        <label>Neuer Name (optional)</label>
+        <input type="text" name="new_name" placeholder="Leer lassen = 'Kopie von ...'">
+
+        <label>Neues Tagesbudget in Cent (optional)</label>
+        <input type="number" name="new_budget" placeholder="z.B. 5000 für 50,00 €">
+        <p class="form-hint">Leer lassen = Budget der Quell-Kampagne übernehmen</p>
+
+        <label>Status</label>
+        <select name="new_status">
+            <option value="PAUSED" selected>PAUSED (empfohlen)</option>
+            <option value="ACTIVE">ACTIVE</option>
+        </select>
+
+        <br>
+        <button type="submit" class="btn btn-primary">Duplizieren</button>
+        <a href="/campaigns/{{ campaign_id }}" class="btn btn-gray" style="margin-left:8px;">Abbrechen</a>
+    </form>
+</div>
+{% endblock %}

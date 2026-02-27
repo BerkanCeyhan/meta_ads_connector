@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Meta Ads Connector{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <a href="/upload" class="btn btn-primary">+ Kampagne hochladen</a>
+</div>
+
+<div class="cards-row">
+    <div class="stat-card">
+        <div class="number number-blue">{{ total_count }}</div>
+        <div class="label">Kampagnen gesamt</div>
+    </div>
+    <div class="stat-card">
+        <div class="number number-green">{{ active_count }}</div>
+        <div class="label">Aktiv</div>
+    </div>
+    <div class="stat-card">
+        <div class="number number-yellow">{{ paused_count }}</div>
+        <div class="label">Pausiert</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Kampagnen</h2>
+    {% if campaigns %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Objective</th>
+                <th>Budget</th>
+                <th>Erstellt</th>
+                <th>Aktionen</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in campaigns %}
+            <tr>
+                <td>
+                    <a href="/campaigns/{{ c.id }}">{{ c.name }}</a>
+                    <br><small style="color:#999">{{ c.id }}</small>
+                </td>
+                <td id="status-{{ c.id }}">
+                    {% if c.status == "ACTIVE" %}
+                        <span class="badge badge-green">ACTIVE</span>
+                    {% elif c.status == "PAUSED" %}
+                        <span class="badge badge-yellow">PAUSED</span>
+                    {% else %}
+                        <span class="badge badge-gray">{{ c.status }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ c.objective }}</td>
+                <td>{{ c.budget }}</td>
+                <td>{{ c.created_at }}</td>
+                <td>
+                    <div class="actions">
+                        {% if c.status == "ACTIVE" %}
+                        <button class="btn btn-yellow btn-sm"
+                                hx-post="/campaigns/{{ c.id }}/pause"
+                                hx-target="#status-{{ c.id }}"
+                                hx-swap="innerHTML">
+                            Pausieren
+                        </button>
+                        {% else %}
+                        <button class="btn btn-green btn-sm"
+                                hx-post="/campaigns/{{ c.id }}/activate"
+                                hx-target="#status-{{ c.id }}"
+                                hx-swap="innerHTML">
+                            Aktivieren
+                        </button>
+                        {% endif %}
+                        <a href="/campaigns/{{ c.id }}/duplicate" class="btn btn-gray btn-sm">
+                            Kopieren
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#666; text-align:center; padding:40px 0;">
+        Noch keine Kampagnen hochgeladen.<br><br>
+        <a href="/upload" class="btn btn-primary">Erste Kampagne hochladen</a>
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+# ──────────────────────────────────────────────────────────────
+# Meta Ads Connector — Beispiel-Kampagnendefinition
+# Kopiere diese Datei und passe sie für deine Kampagne an.
+# ──────────────────────────────────────────────────────────────
+
+meta:
+  schema_version: "1.0"
+  description: "Test"
+
+campaign:
+  name: "Blabla Kampagne"
+
+  # Verfügbare Objectives:
+  # OUTCOME_SALES | OUTCOME_LEADS | OUTCOME_TRAFFIC |
+  # OUTCOME_AWARENESS | OUTCOME_ENGAGEMENT | OUTCOME_APP_PROMOTION
+  objective: "OUTCOME_TRAFFIC"
+
+  # IMMER mit PAUSED starten! Manuell im Dashboard oder via CLI aktivieren.
+  status: "PAUSED"
+
+  # Besondere Anzeigenkategorien (leer für normale Kampagnen):
+  # ["HOUSING"] für Immobilienanzeigen
+  # ["EMPLOYMENT"] für Stellenanzeigen
+  # ["CREDIT"] für Kreditanzeigen
+  special_ad_categories: []
+
+  # CAMPAIGN = Campaign Budget Optimization (CBO) — Meta verteilt Budget optimal
+  # ADSET    = Jedes Ad Set bekommt sein eigenes Budget
+  budget_optimization: "CAMPAIGN"
+
+  # Tagesbudget in Cent (5000 = 50,00 €)
+  # Alternativ: lifetime_budget für ein Gesamtbudget
+  daily_budget: 5000
+
+ad_sets:
+  - name: "Test Adset 1"
+
+    optimization_goal: "LINK_CLICKS"
+
+    billing_event: "IMPRESSIONS"
+
+    targeting:
+
+      advantage_plus: false
+
+      geo_locations:
+
+        countries: ["DE"]
+    ads:
+
+      # ── Ad A: Bild-Creative ────────────────────────────────
+      - name: "Ad A — Produktbild Hero"
+        status: "PAUSED"
+        creative:
+          type: "image"
+          # Pfad relativ zum Projekt-Root:
+          image_path: "assets/creatin-hcl-1.png"
+
+          # Facebook Page ID (Pflicht!)
+          page_id: "277085512896171"
+
+          # Primärer Text (erscheint über dem Bild, max. 2000 Zeichen)
+          primary_text: "Creatin HCL ist das beste Produkt"
+
+          # Überschrift (erscheint unter dem Bild, max. 255 Zeichen)
+          headline: "Test!!"
+
+          # Beschreibung (optional, erscheint unter Überschrift)
+          description: "Limitiertes Angebot. Solange der Vorrat reicht."
+
+          # Call-to-Action Typen:
+          # SHOP_NOW | LEARN_MORE | SIGN_UP | DOWNLOAD |
+          # CONTACT_US | BOOK_TRAVEL | APPLY_NOW | GET_QUOTE |
+          # SUBSCRIBE | WATCH_MORE | CALL_NOW
+          call_to_action: "LEARN_MORE"
+
+          link_url: "https://creatin-hcl-1.netlify.app/"

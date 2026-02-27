@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Meta Ads Connector{% endblock %}</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+        nav {
+            background: #1877f2;
+            color: white;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            height: 52px;
+        }
+        nav .brand { font-weight: 700; font-size: 16px; }
+        nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; }
+        nav a:hover { color: white; }
+        main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        h1 { font-size: 22px; font-weight: 600; margin-bottom: 20px; }
+        h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-card .number { font-size: 32px; font-weight: 700; }
+        .stat-card .label { color: #666; font-size: 13px; margin-top: 4px; }
+        .number-green { color: #16a34a; }
+        .number-yellow { color: #ca8a04; }
+        .number-blue { color: #1877f2; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #666;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        td { padding: 12px; border-bottom: 1px solid #f0f0f0; }
+        tr:hover td { background: #fafafa; }
+        tr:last-child td { border-bottom: none; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .badge-green { background: #dcfce7; color: #16a34a; }
+        .badge-yellow { background: #fef9c3; color: #a16207; }
+        .badge-red { background: #fee2e2; color: #dc2626; }
+        .badge-gray { background: #f3f4f6; color: #6b7280; }
+
+        .btn {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #1877f2; color: white; }
+        .btn-gray { background: #e5e7eb; color: #374151; }
+        .btn-yellow { background: #fbbf24; color: white; }
+        .btn-green { background: #16a34a; color: white; }
+        .btn-red { background: #dc2626; color: white; }
+        .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+        .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 12px; }
+        .alert-error { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+        .alert-warning { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
+        .alert-success { background: #dcfce7; color: #16a34a; border: 1px solid #86efac; }
+
+        .actions { display: flex; gap: 8px; }
+        a { color: #1877f2; }
+
+        form input, form select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        form label { display: block; font-size: 13px; color: #374151; margin-bottom: 4px; font-weight: 500; }
+        .form-hint { font-size: 12px; color: #6b7280; margin-top: -8px; margin-bottom: 12px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="brand">Meta Ads Connector</span>
+    <a href="/">Dashboard</a>
+    <a href="/campaigns">Kampagnen</a>
+    <a href="/upload">Upload</a>
+</nav>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
